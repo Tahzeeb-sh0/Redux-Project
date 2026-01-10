@@ -3,6 +3,7 @@ import { fetchImages, fetchVideos } from './Api/mediaApi'
 import SearchBar from './components/SearchBar'
 import Tabs from './components/Tabs'
 import ResultGrid from './components/ResultGrid'
+import Footer from './Footer'
 
 const App = () => {
   return (
@@ -10,6 +11,7 @@ const App = () => {
       <SearchBar/>
       <Tabs/>
       <ResultGrid/>
+      <Footer/>
     </div>
   )
 }

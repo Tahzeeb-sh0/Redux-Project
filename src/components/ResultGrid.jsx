@@ -13,10 +13,9 @@ const ResultGrid = () => {
       try {
         dispatch(setIsLoading());
         let data = [];
-        if (activeTab === "Images") {
+        if (activeTab == "Images") {
           const response = await fetchImages(query);
-          const imageData = response.results
-          data = imageData.map((item) => {
+          data = response.results.map((item) => {
             return {
               id: item.id,
               image: item.urls.regular,
@@ -26,7 +25,7 @@ const ResultGrid = () => {
           console.log("image response", response);
         }
 
-        if (activeTab === "Videos") {
+        if (activeTab == "Videos") {
           const response = await fetchVideos(query);
           data = response.videos.map((item) => {
             return {
@@ -60,14 +59,13 @@ const ResultGrid = () => {
   }
 
   return (
-    <div>
-     {activeTab === "Images" && (
+    <div className="">
         <div className="grid grid-cols-4 gap-4">
           {result.map((item) => (
-            <ResultCard data={item}/>
+            <ResultCard item={item}/>
           ))}
         </div>
-      )}
+
     </div>
   );
 };

@@ -26,7 +26,7 @@ export const fetchVideos = async(query , page = 1, per_page = 20) =>{
         })
 
         console.log("videoo data", response.data.videos);
-        return response.data.videos
+        return response.data
     }catch(error){
         console.log(error);
     }
