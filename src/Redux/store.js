@@ -1,6 +1,8 @@
 import { configureStore } from "@reduxjs/toolkit";
-import conterReducer from "./Slice/countSlice"
+import searchReducer from "./Slice/searchSlice";
 
 export const store = configureStore({
-   
-})
+  reducer: {
+    search: searchReducer,
+  },
+});
