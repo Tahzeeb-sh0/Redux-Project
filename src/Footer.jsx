@@ -50,7 +50,7 @@ const Footer = () => {
 
       {/* Bottom */}
       <div className="border-t border-gray-800 py-4 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} MediaSearch. All rights reserved by <span className="text-amber-400 cursor-pointer
+        © {new Date().getFullYear()} MediaSearch. All rights reserved and developed by  <span className="text-amber-400 cursor-pointer
 "><a href="https://github.com/Tahzeeb-sh0">Tahzeeb</a></span>
       </div>
     </footer>
