@@ -63,7 +63,8 @@ const Header = () => {
               {item}
             </a>
           ))}
-          <button className="w-full mt-4 px-5 py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-semibold">
+          
+          <button  className="w-full mt-4 px-5 py-3 rounded-xl bg-gradient-to-r from-yellow-400 to-orange-500 text-black font-semibold">
             Get Started
           </button>
         </div>

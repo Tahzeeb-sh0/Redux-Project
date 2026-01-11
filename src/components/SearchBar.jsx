@@ -270,7 +270,7 @@ const SearchBar = () => {
     (suggestion) => {
       // Set loading state to trigger search
       dispatch(setIsLoading(true));
-
+       console.log("suggestion",suggestions)
       dispatch(setQuery(suggestion));
       setShowSuggestions(false);
     },
@@ -278,7 +278,7 @@ const SearchBar = () => {
   );
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center px-4 overflow-hidden bg-gradient-to-br from-slate-900 via-[#090203] to-slate-900 py-5">
+    <section className="relative w-full min-h-screen flex items-center justify-center px-4 overflow-hidden bg-gradient-to-br from-slate-900 via-[#090203] to-slate-900 py-5 rounded-b-[250px]">
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
@@ -289,18 +289,9 @@ const SearchBar = () => {
       {/* Content */}
       <div className="relative z-10 w-full max-w-6xl text-center">
         {/* Badge */}
-        <div
-          className="inline-flex items-center gap-2 px-4 py-2 mb-6
-                        bg-white/10 backdrop-blur-md rounded-full
-                        text-sm text-white/80 border border-white/10"
-        >
-          <Sparkles size={16} className="text-amber-400" />
-          <span className="font-medium">AI-powered Media Discovery</span>
-          <div className="h-2 w-2 bg-green-400 rounded-full animate-pulse"></div>
-        </div>
 
         {/* Heading */}
-        <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight mb-6">
+        <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight mt-10 mb-5">
           Discover & Create
           <span
             className="block text-transparent bg-clip-text
@@ -418,7 +409,7 @@ const SearchBar = () => {
                          border border-white/20 rounded-2xl p-4 z-20 shadow-2xl"
             >
               {searchHistory.length > 0 && (
-                <div className="mb-4 pb-4 border-b border-white/10">
+                <div className="mb-4 pb-4 border-b border-white/10 ">
                   <div className="flex items-center justify-between px-2 mb-3">
                     <div className="flex items-center gap-2 text-white/60 text-sm font-medium">
                       <History size={16} />
