@@ -23,6 +23,7 @@ import LoadingSpinner from "./LoadingSpinner";
 import ErrorMessage from "./ErrorMessage";
 import EmptyState from "./EmptyState";
 
+
 const ResultGrid = () => {
   // Use Redux selectors instead of direct store access
   const query = useSelector(selectQuery);
@@ -293,7 +294,7 @@ const ResultGrid = () => {
           if (transformedResults.length === index + 1) {
             return (
               <div ref={lastElementRef} key={item.id}>
-                <ResultCard item={item} />
+             <ResultCard item={item} />
               </div>
             );
           } else {

@@ -61,6 +61,16 @@ const searchSlice = createSlice({
     perPage: 20,
     totalPages: 0,
     
+    // Results count by type
+    resultsCount: {
+      Images: 0,
+      Videos: 0,
+      Illustrations: 0,
+      Wallpapers: 0,
+      GIFs: 0,
+      total: 0
+    },
+    
     // UI state
     isLoading: false,
     isLoadingMore: false, // Separate loading state for pagination
@@ -126,7 +136,7 @@ const searchSlice = createSlice({
 
     // Results actions
     setResults: (state, action) => {
-      const { results, totalResults, currentPage, totalPages } = action.payload;
+      const { results, totalResults, currentPage, totalPages, mediaType } = action.payload;
       state.results = results || [];
       state.totalResults = totalResults || 0;
       state.currentPage = currentPage || 1;
@@ -134,16 +144,32 @@ const searchSlice = createSlice({
       state.isLoading = false;
       state.hasSearched = true;
       state.error = null;
+      
+      // Update results count by type
+      if (mediaType) {
+        state.resultsCount[mediaType] = totalResults || 0;
+      }
+      
+      // Update total count
+      state.resultsCount.total = totalResults || 0;
     },
     
     appendResults: (state, action) => {
-      const { results, totalResults, currentPage, totalPages } = action.payload;
+      const { results, totalResults, currentPage, totalPages, mediaType } = action.payload;
       state.results = [...state.results, ...(results || [])];
       state.totalResults = totalResults || state.totalResults;
       state.currentPage = currentPage || state.currentPage;
       state.totalPages = totalPages || state.totalPages;
       state.isLoadingMore = false;
       state.error = null;
+      
+      // Update results count by type
+      if (mediaType) {
+        state.resultsCount[mediaType] = totalResults || state.resultsCount[mediaType];
+      }
+      
+      // Update total count
+      state.resultsCount.total = totalResults || state.resultsCount.total;
     },
     
     clearResults: (state) => {
@@ -152,6 +178,19 @@ const searchSlice = createSlice({
       state.currentPage = 1;
       state.totalPages = 0;
       state.hasSearched = false;
+    },
+    
+    // Update results count directly
+    updateResultsCount: (state, action) => {
+      const { mediaType, count } = action.payload;
+      if (mediaType && state.resultsCount[mediaType] !== undefined) {
+        state.resultsCount[mediaType] = count;
+        
+        // Recalculate total
+        state.resultsCount.total = Object.keys(state.resultsCount)
+          .filter(key => key !== 'total')
+          .reduce((sum, key) => sum + state.resultsCount[key], 0);
+      }
     },
 
     // Loading state actions
@@ -339,6 +378,7 @@ const searchSlice = createSlice({
       })
       .addCase(fetchSearchResults.fulfilled, (state, action) => {
         const { results, totalResults, currentPage, totalPages } = action.payload;
+        const mediaType = action.meta.arg.activeTab;
         
         // Check if this is a pagination request
         const isPagination = action.meta.arg.page > 1;
@@ -358,6 +398,14 @@ const searchSlice = createSlice({
         state.totalPages = totalPages || 0;
         state.hasSearched = true;
         state.error = null;
+        
+        // Update results count by type
+        if (mediaType && state.resultsCount[mediaType] !== undefined) {
+          state.resultsCount[mediaType] = totalResults || 0;
+        }
+        
+        // Update total count
+        state.resultsCount.total = totalResults || 0;
       })
       .addCase(fetchSearchResults.rejected, (state, action) => {
         state.isLoading = false;
@@ -391,6 +439,7 @@ export const {
   setResults,
   appendResults,
   clearResults,
+  updateResultsCount, // New action
   setIsLoading,
   startLoading,
   stopLoading,
@@ -447,3 +496,6 @@ export const selectAIState = (state) => ({
   prompt: state.search.aiPrompt,
   style: state.search.aiStyle
 });
+
+// New selector for results count
+export const selectResultsCount = (state) => state.search.resultsCount;
